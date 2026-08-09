@@ -147,11 +147,11 @@ The API provides a `user_id` for posts rather than a user avatar, so the current
 
 ### Home
 
-![Home Screen](./screenshots/Homepage.png)
+![Home Screen](./ScreenShots/Homepage.jpeg)
 
 ### Post Details
 
-![Post Details](./screenshots/post.png)
+![Post Details](./ScreenShots/Post.jpeg)
 
 ## Future Improvements
 
