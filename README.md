@@ -1,56 +1,169 @@
-# Welcome to your Expo app 👋
+# React Native Social App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A sample social mobile application built with React Native and Expo as part of the React Native technical task.
 
-## Get started
+## Features
 
-1. Install dependencies
+- View a list of posts
+- View post details
+- View comments for each post
+- Navigate between Home and Post Details screens
+- Pull to refresh posts
+- Loading states
+- Error handling with retry
+- Responsive and reusable UI components
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- React Native
+- Expo
+- Expo Router
+- TypeScript
+- Axios
+- GoRest REST API
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+src/
+├── app/
+│   ├── _layout.tsx
+│   ├── index.tsx
+│   └── post/
+│       └── [id].tsx
+│
+├── components/
+│   └── PostCard.tsx
+│
+└── services/
+    └── api.ts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Main parts
 
-### Other setup steps
+**`src/app/index.tsx`**
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+The Home screen. It requests the posts from the API and displays them using `FlatList`.
 
-## Learn more
+**`src/app/post/[id].tsx`**
 
-To learn more about developing your project with Expo, look at the following resources:
+The Post Details screen. It receives the selected post ID through the route, then loads the post and its comments.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+**`src/components/PostCard.tsx`**
 
-## Join the community
+A reusable component responsible for displaying an individual post.
 
-Join our community of developers creating universal apps.
+**`src/services/api.ts`**
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Contains the API communication logic. Keeping API requests separate from the UI makes the application easier to maintain.
+
+**`src/app/_layout.tsx`**
+
+Defines the application's navigation stack using Expo Router.
+
+## API
+
+The application uses the GoRest API provided in the task.
+
+Posts:
+
+```text
+https://gorest.co.in/public/v2/posts
+```
+
+Post details:
+
+```text
+https://gorest.co.in/public/v2/posts/{id}
+```
+
+Comments:
+
+```text
+https://gorest.co.in/public/v2/posts/{id}/comments
+```
+
+## Data Flow
+
+### Home
+
+```text
+Home Screen
+    ↓
+getPosts()
+    ↓
+GoRest API
+    ↓
+Posts
+    ↓
+FlatList
+    ↓
+PostCard
+```
+
+### Post Details
+
+```text
+User selects a post
+        ↓
+Expo Router
+        ↓
+/post/{id}
+        ↓
+Get post + comments
+        ↓
+Display post and comments
+```
+
+## Running the Project
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the Expo development server:
+
+```bash
+npx expo start
+```
+
+Then open the application using Expo Go.
+
+## Error Handling
+
+The application handles API loading and failure states.
+
+If a request fails, the user receives an error message and can retry the request.
+
+## UI Decisions
+
+The UI uses simple cards, spacing, typography, and placeholder avatars to create a clean social-media style interface.
+
+The API provides a `user_id` for posts rather than a user avatar, so the current implementation uses a generated placeholder avatar based on the user ID.
+
+## Screenshots
+
+### Home
+
+![Home Screen](./screenshots/Homepage.png)
+
+### Post Details
+
+![Post Details](./screenshots/post.png)
+
+## Future Improvements
+
+If this application were developed further, I would consider:
+
+- Fetching user profiles to display real names and avatars
+- Pagination for a larger number of posts
+- Better offline/network handling
+- Image/avatar caching
+- Unit and integration tests
+- More detailed accessibility improvements
+
+## Notes
+
+This project was implemented as a technical assessment using the API and requirements provided in the task.
